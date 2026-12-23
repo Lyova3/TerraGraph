@@ -1,0 +1,229 @@
+{
+  "models": {
+    "cnn": {
+      "clean": 0.758,
+      "corrupted": 0.5167619047619046,
+      "drop_pp": 24.123809523809538,
+      "by_condition": {
+        "clean": 0.758,
+        "resolution-1": 0.551,
+        "resolution-2": 0.439,
+        "resolution-3": 0.403,
+        "noise-1": 0.71,
+        "noise-2": 0.405,
+        "noise-3": 0.25,
+        "blur-1": 0.657,
+        "blur-2": 0.488,
+        "blur-3": 0.431,
+        "occlusion-1": 0.727,
+        "occlusion-2": 0.685,
+        "occlusion-3": 0.571,
+        "haze-1": 0.677,
+        "haze-2": 0.442,
+        "haze-3": 0.298,
+        "darkness-1": 0.631,
+        "darkness-2": 0.335,
+        "darkness-3": 0.214,
+        "jpeg-1": 0.735,
+        "jpeg-2": 0.705,
+        "jpeg-3": 0.498
+      },
+      "clean_seeds": [
+        0.758
+      ],
+      "corrupted_seeds": [
+        0.5167619047619046
+      ]
+    },
+    "gcn": {
+      "clean": 0.793,
+      "corrupted": 0.4852380952380952,
+      "drop_pp": 30.776190476190486,
+      "by_condition": {
+        "clean": 0.793,
+        "resolution-1": 0.576,
+        "resolution-2": 0.377,
+        "resolution-3": 0.262,
+        "noise-1": 0.507,
+        "noise-2": 0.28,
+        "noise-3": 0.199,
+        "blur-1": 0.719,
+        "blur-2": 0.459,
+        "blur-3": 0.357,
+        "occlusion-1": 0.735,
+        "occlusion-2": 0.593,
+        "occlusion-3": 0.468,
+        "haze-1": 0.76,
+        "haze-2": 0.583,
+        "haze-3": 0.345,
+        "darkness-1": 0.736,
+        "darkness-2": 0.415,
+        "darkness-3": 0.275,
+        "jpeg-1": 0.6,
+        "jpeg-2": 0.533,
+        "jpeg-3": 0.411
+      },
+      "clean_seeds": [
+        0.793
+      ],
+      "corrupted_seeds": [
+        0.4852380952380952
+      ]
+    },
+    "no_edges": {
+      "clean": 0.807,
+      "corrupted": 0.5015714285714286,
+      "drop_pp": 30.542857142857148,
+      "by_condition": {
+        "clean": 0.807,
+        "resolution-1": 0.559,
+        "resolution-2": 0.381,
+        "resolution-3": 0.257,
+        "noise-1": 0.537,
+        "noise-2": 0.265,
+        "noise-3": 0.195,
+        "blur-1": 0.722,
+        "blur-2": 0.455,
+        "blur-3": 0.372,
+        "occlusion-1": 0.796,
+        "occlusion-2": 0.757,
+        "occlusion-3": 0.634,
+        "haze-1": 0.786,
+        "haze-2": 0.65,
+        "haze-3": 0.358,
+        "darkness-1": 0.709,
+        "darkness-2": 0.408,
+        "darkness-3": 0.28,
+        "jpeg-1": 0.571,
+        "jpeg-2": 0.489,
+        "jpeg-3": 0.352
+      },
+      "clean_seeds": [
+        0.807
+      ],
+      "corrupted_seeds": [
+        0.5015714285714286
+      ]
+    },
+    "vit": {
+      "clean": 0.717,
+      "corrupted": 0.5780476190476189,
+      "drop_pp": 13.895238095238104,
+      "by_condition": {
+        "clean": 0.717,
+        "resolution-1": 0.704,
+        "resolution-2": 0.671,
+        "resolution-3": 0.588,
+        "noise-1": 0.719,
+        "noise-2": 0.716,
+        "noise-3": 0.705,
+        "blur-1": 0.712,
+        "blur-2": 0.686,
+        "blur-3": 0.669,
+        "occlusion-1": 0.549,
+        "occlusion-2": 0.496,
+        "occlusion-3": 0.408,
+        "haze-1": 0.654,
+        "haze-2": 0.466,
+        "haze-3": 0.32,
+        "darkness-1": 0.614,
+        "darkness-2": 0.339,
+        "darkness-3": 0.209,
+        "jpeg-1": 0.71,
+        "jpeg-2": 0.697,
+        "jpeg-3": 0.507
+      },
+      "clean_seeds": [
+        0.717
+      ],
+      "corrupted_seeds": [
+        0.5780476190476189
+      ]
+    },
+    "gat": {
+      "clean": 0.803,
+      "corrupted": 0.4814761904761906,
+      "drop_pp": 32.152380952380945,
+      "by_condition": {
+        "clean": 0.803,
+        "resolution-1": 0.586,
+        "resolution-2": 0.383,
+        "resolution-3": 0.277,
+        "noise-1": 0.535,
+        "noise-2": 0.265,
+        "noise-3": 0.121,
+        "blur-1": 0.733,
+        "blur-2": 0.462,
+        "blur-3": 0.364,
+        "occlusion-1": 0.7,
+        "occlusion-2": 0.512,
+        "occlusion-3": 0.396,
+        "haze-1": 0.784,
+        "haze-2": 0.63,
+        "haze-3": 0.353,
+        "darkness-1": 0.735,
+        "darkness-2": 0.413,
+        "darkness-3": 0.276,
+        "jpeg-1": 0.63,
+        "jpeg-2": 0.55,
+        "jpeg-3": 0.406
+      },
+      "clean_seeds": [
+        0.803
+      ],
+      "corrupted_seeds": [
+        0.4814761904761906
+      ]
+    }
+  },
+  "contrasts": {
+    "gcn-no_edges": {
+      "clean": {
+        "delta": -0.014,
+        "low": -0.032,
+        "high": 0.004
+      },
+      "corrupted": {
+        "delta": -0.01633333333333333,
+        "low": -0.022382142857142857,
+        "high": -0.010238095238095237
+      }
+    },
+    "gat-gcn": {
+      "clean": {
+        "delta": 0.01,
+        "low": -0.005,
+        "high": 0.026
+      },
+      "corrupted": {
+        "delta": -0.003761904761904762,
+        "low": -0.009144047619047618,
+        "high": 0.001382142857142851
+      }
+    },
+    "vit-cnn": {
+      "clean": {
+        "delta": -0.041,
+        "low": -0.065,
+        "high": -0.01697500000000014
+      },
+      "corrupted": {
+        "delta": 0.06128571428571428,
+        "low": 0.04742738095238095,
+        "high": 0.07514404761904761
+      }
+    },
+    "gcn-cnn": {
+      "clean": {
+        "delta": 0.035,
+        "low": 0.012,
+        "high": 0.05802499999999987
+      },
+      "corrupted": {
+        "delta": -0.03152380952380952,
+        "low": -0.044714285714285706,
+        "high": -0.018046428571428578
+      }
+    }
+  }
+}

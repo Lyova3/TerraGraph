@@ -1,0 +1,15 @@
+# Data card
+
+**Source.** EuroSAT RGB, Helber et al., [project](https://github.com/phelber/EuroSAT), [paper](https://arxiv.org/abs/1709.00029), [pinned TorchGeo mirror](https://huggingface.co/datasets/torchgeo/eurosat/resolve/c877bcd43f099cd0196738f714544e355477f3fd/EuroSAT.zip). Contains Copernicus Sentinel-2 data processed by the EuroSAT authors. For composite views, graph overlays and corrupted tiles, contains modified Copernicus Sentinel data. EuroSAT is redistributed under the [MIT notice](EuroSAT-LICENSE.txt), copyright 2023 Patrick Helber. See also the [Copernicus data terms](https://dataspace.copernicus.eu/terms-and-conditions). No endorsement is implied.
+
+**Included files.** `pilot/tiles.zip` contains 6,000 unmodified JPEG files from the RGB archive. The entries retain their original paths. `pilot/split.csv` gives the paths, zero-based labels, split assignments and per-file SHA-256 hashes. `examples/` at project root contains the first test image in manifest order for each class, copied for single-image inference. These copies must never enter training.
+
+**Selection.** The 27,000-image source ZIP has SHA-256 `8ebea626349354c5328b142b96d0430e647051f26efc2dc974c843f25ecf70bd`. Within each folder sort filenames by the hex SHA-256 of the UTF-8 string `tg1/` plus the archive member name. Take the first 600 per class, assigning 400 to train, 100 to validation, 100 to test. Each test class has equal weight. The optional full-data build uses all members in this same order with 70/15/15% per class. It changes the split and class balance. Do not mix results or use pilot test scores to tune a full-data comparison.
+
+**Inputs.** One 64 by 64 RGB tile and a single scene label. The ten classes in code order are AnnualCrop, Forest, HerbaceousVegetation, Highway, Industrial, Pasture, PermanentCrop, Residential, River and SeaLake. The model sees RGB values or region summaries, never filenames or folder names. The file path seeds random test corruptions. There is no multispectral or location metadata input.
+
+**Limits.** Exact file duplication is checked. Nearby scenes and similar landscapes can straddle splits. Labels describe a whole scene, and multiple visual concepts may occur together. Treat this as an image-level experiment within Europe. Geographic transfer, land-use trends, physical sensor robustness and detection of individual features are outside this protocol.
+
+**Rebuild.** From the project root run `python -m terragraph dataset --dest data/rebuilt`. To avoid downloading, add `--archive /path/to/EuroSAT.zip`. The file digest must match the pinned release. Use `--full --dest data/full` for the optional large run.
+
+Please cite P. Helber, B. Bischke, A. Dengel and D. Borth, “EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification,” IEEE JSTARS, 2019, and P. Helber, B. Bischke and A. Dengel, “Introducing EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification,” IGARSS, 2018.

@@ -1,0 +1,7 @@
+.git
+.venv
+.cache
+runs
+data/full
+data/EuroSAT.zip
+**/__pycache__

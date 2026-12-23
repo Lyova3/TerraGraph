@@ -1,0 +1,52 @@
+{
+  "config": {
+    "data": "data/pilot",
+    "segments": 36,
+    "models": [
+      "cnn",
+      "gcn",
+      "no_edges",
+      "vit",
+      "gat"
+    ],
+    "seeds": [
+      13
+    ],
+    "epochs": 12,
+    "batch_size": 128,
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "kinds": [
+      "resolution",
+      "noise",
+      "blur",
+      "occlusion",
+      "haze",
+      "darkness",
+      "jpeg"
+    ],
+    "levels": [
+      1,
+      2,
+      3
+    ]
+  },
+  "source": {
+    "split": "85baabdd5f7a6cb18607f920fa858f77e41835a46a682fca9162c0400572f0d1",
+    "tiles": "ef208742836fa20eb7e970f54ebc554274fa1c95e8f8492cacf891a7c86d2c07",
+    "segments": 36,
+    "limits": null,
+    "skimage": "0.26.0",
+    "pillow": "13.0.0",
+    "numpy": "2.3.5",
+    "code": [
+      "e7b3b4145dd0425e466905d9f5a2027f95677b3296301bdd07598a1c27860b83",
+      "7c7058c8be2266701459f0f5715375af9b86c81acebe6bad0a7a2da42116e1d7",
+      "ced82edefffad923e3128cea44cf5d61d8728f1526c330b855a68a6565819c12"
+    ]
+  },
+  "training_code": {
+    "models.py": "b0a564c4db98ddb3af5549e1a9e2fe91f1392ebbdf429ee3d7bf0dc0b4a11fbe",
+    "train.py": "4b009c25d6f68d6a670deff4bde2b353963f9ec603c0c1791835f209beb33f32"
+  }
+}

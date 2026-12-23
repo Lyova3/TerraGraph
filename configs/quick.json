@@ -1,0 +1,30 @@
+{
+  "data": "data/pilot",
+  "segments": 36,
+  "models": [
+    "cnn",
+    "gcn",
+    "no_edges",
+    "vit",
+    "gat"
+  ],
+  "seeds": [
+    13
+  ],
+  "epochs": 1,
+  "batch_size": 32,
+  "lr": 0.002,
+  "weight_decay": 0.01,
+  "kinds": [
+    "resolution",
+    "noise"
+  ],
+  "levels": [
+    3
+  ],
+  "limits": [
+    8,
+    3,
+    3
+  ]
+}

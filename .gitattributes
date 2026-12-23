@@ -1,0 +1,7 @@
+*.py text eol=lf
+*.csv text eol=lf
+data/pilot/split.csv -text
+*.pt binary
+*.npz binary
+*.jpg binary
+*.zip binary

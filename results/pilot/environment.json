@@ -1,0 +1,7 @@
+{
+  "python": "3.12.16",
+  "torch": "2.6.0+cpu",
+  "device": "cpu",
+  "threads": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+}

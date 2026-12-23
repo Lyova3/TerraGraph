@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerraGraph | EuroSAT field notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3e9;color:#102f31;font:16px/1.5 system-ui,sans-serif}
+main,header>div,footer{max-width:1120px;margin:auto;padding:0 26px}
+header{background:#0b3437;color:white;padding:32px 0 40px;border-bottom:6px solid #bce575}
+.brand,.tag,.micro{font:bold 12px/1.6 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase}
+.brand{color:#c0e780;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,62px);line-height:1.04;letter-spacing:-.05em;margin:24px 0 15px;max-width:750px}
+h2{font-size:clamp(23px,3vw,31px);line-height:1.17;letter-spacing:-.035em;margin:.3em 0 .5em}
+header p{max-width:740px;color:#cce1d8}.tag{color:#236b60}section{margin:34px 0}
+.small,footer{font-size:14px;color:#4b6362}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.card{padding:24px;background:white;border:1px solid #d9ded5;border-radius:14px;min-width:0}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:17px 0}
+select{min-height:44px;height:44px;line-height:1.2}select,button{font:inherit;font-size:15px;color:inherit;background:white;padding:9px 12px;border-radius:8px;border:1px solid #a8bab3;max-width:100%;cursor:pointer}
+label{display:grid;font-size:13px;font-weight:650;gap:5px}label.tick{display:flex;align-items:center;align-self:center;margin-top:21px}
+input{accent-color:#116858}button:hover{background:#ddf1d7}
+.bar{display:grid;grid-template-columns:94px 1fr 60px;align-items:center;gap:10px;margin:19px 0;font-size:14px}
+.rail{height:15px;background:#ecf0ed;position:relative;border-radius:3px}.fill{height:100%;border-radius:3px;background:#16776d}.mark{position:absolute;width:3px;height:23px;background:#ba501b;top:-4px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}.call{border-left:4px solid #2a7e72;padding:12px 18px;background:#e3ede5;margin-top:18px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{position:relative;line-height:0}.tile img,.tile svg{width:100%;aspect-ratio:1;image-rendering:pixelated}.tile svg{position:absolute;inset:0}
+figure{margin:0;min-width:0}figcaption{font-size:13px;margin-top:8px}
+.pred{display:grid;overflow-wrap:anywhere;grid-template-columns:26% 1fr 16%;align-items:center;gap:5px;border-bottom:1px solid #dbe3de;padding:10px 0;font-size:14px}
+.pred strong{font-size:14px}.wrong{color:#a84321}.right{color:#106859}.pred b{text-align:right}
+#preds,#bars,#detail{margin-top:14px;margin-bottom:10px}.micro{color:#4e6765}.marker{color:#a84321}footer{border-top:1px solid #c8d4cb;padding:22px 26px 42px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.card{padding:17px}main,header>div{padding:0 16px}.pred{font-size:13px}.bar{grid-template-columns:80px 1fr 55px;gap:7px}.pred strong{font-size:13px}select{font-size:14px}label{max-width:100%}.brand{font-size:11px}}
+select{appearance:none;-webkit-appearance:none;padding:0 32px 0 12px;line-height:normal;background-image:linear-gradient(45deg,transparent 50%,#12665f 50%),linear-gradient(135deg,#12665f 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 11px) 50%;background-size:6px 6px;background-repeat:no-repeat}option{font-size:15px}select:disabled{color:#778783}
+
+.choice{position:relative;display:inline-flex;align-items:center;height:44px;background:white;border:1px solid #a8bab3;border-radius:8px;max-width:100%;min-width:0}
+.choice:focus-within{outline:2px solid #16776d;outline-offset:2px}
+.choice:after{content:"";position:absolute;top:15px;right:15px;width:7px;height:7px;border:solid #12665f;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.choice select{cursor:pointer;position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:2}
+.choice span{padding:0 35px 0 12px;font-size:15px;font-weight:500;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;pointer-events:none}
+.choice:has(:disabled){opacity:.65}.choice select:disabled{cursor:default}
+.controls label:first-child{min-width:min(200px,100%)} #level{min-width:100%} .controls label:nth-child(2):not(.tick){min-width:137px}
+#example{max-width:100%}.controls:has(#example) label:first-child{width:min(345px,100%)}
+</style>
+<header><div>
+<div class="brand"><span>TerraGraph &nbsp; / &nbsp; EuroSAT RGB</span><span id="size"></span></div>
+<h1>What survives when a satellite image changes?</h1>
+<p>Compare pixels, patches and connected regions on the same held-out tiles. Every model trained on clean images. Change the test conditions below to see which predictions hold up.</p>
+</div></header>
+<main>
+<section>
+<div class="tag">01 &nbsp; / &nbsp; Benchmark</div><h2>Choose a stress test</h2>
+<div class="controls"><label>Image change<select id="kind"></select></label><label>Severity<select id="level"></select></label><button id="reset">Show overall mean</button></div>
+<div class="grid">
+<div class="card"><h3 id="title"></h3><div id="bars"></div><p class="small">Green shows accuracy from 0 to 100%. <b class="marker">Orange marks clean accuracy.</b> A smaller gap can also reflect a weaker clean model.</p></div>
+<div class="card"><div class="micro">Class inspection</div><h2 id="classTitle"></h2><label>True label<select id="truth"></select></label><div id="detail"></div><p class="small">Recall counts correct predictions among images with this true label. Errors show the most frequent wrong label, when present.</p></div>
+</div>
+<div class="call" id="contrast"></div>
+</section>
+<section>
+<div class="tag">02 &nbsp; / &nbsp; Case study</div><h2>Inspect the image and its graph</h2>
+<p class="small">Choose a true label above to browse its first three test tiles in manifest order. The graph is recomputed for each image. Lines connect regions sharing a boundary.</p>
+<div class="controls"><label>Test tile<select id="example"></select></label><label class="tick"><input type="checkbox" id="edges" checked> Show graph</label></div>
+<div class="grid">
+<div class="card"><div class="tiles" id="tiles"></div><p id="caption" class="small" style="margin-top:16px"></p></div>
+<div class="card"><div class="micro" id="actual"></div><h2 id="chosen"></h2><div id="preds"></div><p class="small" style="margin-top:15px">Each percentage is the model's top softmax score, not a calibrated probability of being correct. Across seeds this panel averages class probabilities first.</p></div>
+</div>
+</section>
+</main>
+<footer>These measurements describe a fixed random image split, with no geographic holdout. Alterations are synthetic. Scores average over training seeds and selected conditions with equal weights. Source imagery © EuroSAT authors, MIT license. Contains Copernicus Sentinel data processed by EuroSAT. See the included data notice and methods.</footer>
+<script>
+const D=__EXPERIMENT__, $=id=>document.getElementById(id), names=D.cfg.models, S=D.summary.models;
+const labels={gcn:"GCN",no_edges:"No edges",gat:"GAT",vit:"ViT",cnn:"CNN",mean:"All changes",resolution:"Lower resolution",noise:"Noise",blur:"Blur",haze:"Haze",darkness:"Darkness",jpeg:"JPEG",occlusion:"Occlusion"};
+const cls=i=>D.classes[i].replace(/([a-z])([A-Z])/g,"$1 $2"), pct=x=>(100*x).toFixed(1)+"%", pp=x=>(100*x).toFixed(1);
+function options(id,items){$(id).replaceChildren(...items.map(([v,t])=>new Option(t,v)))}
+options("kind",["mean",...D.cfg.kinds].map(k=>[k,labels[k]]));
+options("level",D.cfg.levels.map(k=>[k,["","Mild","Moderate","Strong"][k]]));
+options("truth",D.classes.map((c,i)=>[i,cls(i)]));
+$("size").textContent=D.total+" test tiles  /  "+D.cfg.seeds.length+" training seed"+(D.cfg.seeds.length>1?"s":"");
+function examples(){options("example",D.examples.map((x,i)=>[i,x]).filter(([i,x])=>x.label===+$("truth").value).map(([i,x])=>[i,x.name]))}
+function tile(p,title){
+ let L="",C="";
+ if($("edges").checked){
+ for(let [i,j] of p.edges)L+="M"+p.xy[i].join(" ")+"L"+p.xy[j].join(" ");
+ for(let [x,y] of p.xy)C+='<circle cx="'+x+'" cy="'+y+'" r=".74" fill="#e6fe7c" stroke="#123832" stroke-width=".28"/>'}
+ return '<figure><div class="tile"><img alt="'+title+'" src="data:image/png;base64,'+p.img+'"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="'+L+'" stroke="#f5ffce" stroke-width=".29" fill="none"/>'+C+'</svg></div><figcaption>'+title+" · "+p.xy.length+" nodes</figcaption></figure>"
+}
+for (const el of document.querySelectorAll('select')) {
+ const container=document.createElement('span'),readout=document.createElement('span');
+ container.className='choice';readout.setAttribute('aria-hidden','true');
+ el.replaceWith(container);container.append(el,readout)
+}
+function refresh(){
+ const kind=$("kind").value, overall=kind==="mean", t=+$("truth").value;
+ $("level").disabled=overall;
+ for(const el of document.querySelectorAll('select')) {
+   el.nextElementSibling.textContent=el.disabled?'All levels':el.selectedOptions[0].textContent;
+ }
+ const k=overall?D.conditions.indexOf(D.cfg.kinds[0]+"-"+D.cfg.levels.at(-1)):D.conditions.indexOf(kind+"-"+$("level").value);
+ const [what,sev]=D.conditions[k].split("-"), desc=labels[what]+" / "+sev;
+ $("title").textContent=overall?"Mean accuracy across changes":desc+" · accuracy";
+ $("bars").innerHTML=names.map(n=>{let s=S[n],v=overall?s.corrupted:s.by_condition[D.conditions[k]];
+ return '<div class="bar"><strong>'+labels[n]+'</strong><div class="rail"><div class="fill" style="width:'+pct(v)+'"></div><div class="mark" style="left:'+pct(s.clean)+'"></div></div><b>'+pct(v)+'</b></div>'}).join("");
+ $("classTitle").textContent=cls(t)+" recall";
+ $("detail").innerHTML=names.map((n,i)=>{
+ const row=D.classes.map((_,j)=>overall?D.matrices[i].slice(1).reduce((a,c)=>a+c[t][j],0):D.matrices[i][k][t][j]);
+ const v=row[t]/row.reduce((a,b)=>a+b,0);row[t]=0;let m=Math.max(...row);
+ return '<div class="pred"><strong>'+labels[n]+'</strong><span>'+(m?"→ "+cls(row.indexOf(m)):"No errors")+'</span><b>'+pct(v)+'</b></div>'}).join("");
+ const c=D.summary.contrasts["gcn-no_edges"];
+ if(c){let a=c.corrupted;$("contrast").innerHTML="<b>Do edges help?</b> Across all changes, GCN minus the identical network without neighboring edges is <b>"+pp(a.delta)+" percentage points</b> (95% paired tile bootstrap interval "+pp(a.low)+" to "+pp(a.high)+"). The clean difference is "+pp(c.clean.delta)+" points. Intervals reflect test sampling, not retraining.";
+ if(!overall){const key=D.conditions[k],gap=S.gcn.by_condition[key]-S.no_edges.by_condition[key];
+ $("contrast").innerHTML+="<br><strong>Selected change</strong> &nbsp; "+desc+" gives a difference of "+pp(gap)+" points."}
+}
+ else $("contrast").hidden=true;
+ const e=D.examples[+$("example").value];
+ $("tiles").innerHTML=tile(e.panels[0],"Original")+tile(e.panels[k],desc);
+ $("caption").textContent=(overall?"The overall view illustrates the strongest available level of the first change. ":"")+"Select a different change above to update both panels.";
+ $("actual").textContent="True label / "+cls(t);
+ $("chosen").textContent=desc+" · predictions";
+ $("preds").innerHTML=names.map((n,i)=>{const v=e.probs[i][k],best=Math.max(...v),j=v.indexOf(best);return '<div class="pred"><strong>'+labels[n]+'</strong><span class="'+(j===t?"right":"wrong")+'">'+(j===t?"✓ ":"× ")+cls(j)+'</span><b>'+pct(best)+'</b></div>'}).join("");
+}
+$("truth").onchange=()=>{examples();refresh()};
+for(let id of ["kind","level","example","edges"])$(id).onchange=refresh;
+$("reset").onclick=()=>{$("kind").value="mean";refresh()};
+examples();refresh();
+</script>
+</html>

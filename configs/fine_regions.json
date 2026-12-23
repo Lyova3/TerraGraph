@@ -1,0 +1,30 @@
+{
+  "data": "data/pilot",
+  "segments": 64,
+  "models": [
+    "gcn",
+    "no_edges",
+    "gat"
+  ],
+  "seeds": [
+    13
+  ],
+  "epochs": 12,
+  "batch_size": 128,
+  "lr": 0.002,
+  "weight_decay": 0.01,
+  "kinds": [
+    "resolution",
+    "noise",
+    "blur",
+    "occlusion",
+    "haze",
+    "darkness",
+    "jpeg"
+  ],
+  "levels": [
+    1,
+    2,
+    3
+  ]
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+runs/
+data/full/
+data/EuroSAT.zip
+*.part
+*.tmp
+.DS_Store
+.ipynb_checkpoints/
